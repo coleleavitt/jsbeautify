@@ -14,6 +14,10 @@
 //! carry. It also records the chunk paths of development chunk lists and
 //! Node.js entries. [`TurbopackChunk::write_modules`] writes each factory as a
 //! one-module chunk that registers exactly like the original.
+//!
+//! This module only reads and splits chunks; renaming inside a chunk is the
+//! [`crate::ast_deobfuscate::turbopack`] pass, which shares the registration
+//! and context-call shape matchers in its `shapes` module.
 
 use std::ops::Range;
 

@@ -1,4 +1,8 @@
 //! Passes for esbuild and Bun bundle output, which share one runtime helper set.
+//!
+//! These rewrite the AST. Name extraction for `--project` and splitting a
+//! bundle into modules live in [`crate::bun_extract`], which finds the runtime
+//! helpers with [`with_bundle_runtime`] from here.
 
 pub mod alphabet;
 pub mod cjs_flatten;

@@ -5,6 +5,9 @@
 //! - this.name patterns: `this.name = "ClassName"` in class constructors
 //! - displayName patterns: `X.displayName = "ComponentName"`
 //! - Module wrappers: calls to the detected `__commonJS` and `__esm` helpers
+//!
+//! Helper detection is shared with the AST passes in
+//! [`crate::ast_deobfuscate::bun`], which do the renaming and flattening.
 
 use oxc_ast::ast::{
     AssignmentExpression, AssignmentOperator, AssignmentTarget, BindingPattern, CallExpression,

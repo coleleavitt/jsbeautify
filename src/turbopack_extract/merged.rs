@@ -215,7 +215,13 @@ fn hoisted_declaration(decl: &VariableDeclaration<'_>) -> Option<Kind> {
     }
 }
 
-fn context_member<'b>(callee: &'b Expression<'_>, scoping: &Scoping, context: Option<SymbolId>) -> Option<&'b str> {
+/// The property name of `callee` when it is a static member of the factory's
+/// context parameter `context`, such as `s` for `__turbopack_context__.s`.
+pub(super) fn context_member<'b>(
+    callee: &'b Expression<'_>,
+    scoping: &Scoping,
+    context: Option<SymbolId>,
+) -> Option<&'b str> {
     let Expression::StaticMemberExpression(member) = callee.without_parentheses() else {
         return None;
     };

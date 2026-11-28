@@ -53,6 +53,9 @@
 //! Member names stay as they are: the runtime and other chunks reach them by
 //! name. Collisions get a `$N` suffix and the shared rename guards apply (see
 //! [`crate::ast_deobfuscate::rename_planner`]).
+//!
+//! Splitting a chunk into one file per factory is not done here but in
+//! [`crate::turbopack_extract`], which reuses [`shapes`].
 
 mod collector;
 pub mod shapes;

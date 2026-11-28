@@ -3,6 +3,7 @@ use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::Scoping;
 use oxc_syntax::symbol::SymbolId;
 
+use super::merged::context_member;
 use super::{AsyncLoaderModule, HoistedModule, Reexport};
 use crate::ast_deobfuscate::turbopack::shapes::{
     ReexportSource, asset_path, async_loader, context_map, edge_entry, esm_bindings, module_id, reexport_groups,
@@ -31,14 +32,7 @@ impl FactoryScan<'_> {
     }
 
     fn context_member<'b>(&self, callee: &'b Expression<'_>) -> Option<&'b str> {
-        let Expression::StaticMemberExpression(member) = callee.without_parentheses() else {
-            return None;
-        };
-        let Expression::Identifier(object) = member.object.without_parentheses() else {
-            return None;
-        };
-        let symbol = self.scoping.get_reference(object.reference_id()).symbol_id();
-        (symbol.is_some() && symbol == self.context).then_some(member.property.name.as_str())
+        context_member(callee, self.scoping, self.context)
     }
 }
 

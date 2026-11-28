@@ -60,7 +60,9 @@ and adds only Claude Code specifics.
 - `src/cross_version/`, `src/sourcemap.rs`, `src/chunk_detector.rs`,
   `src/chunk_splitter.rs`, `src/turbopack_extract.rs`,
   `src/webpack_module_extractor/`, and `src/bun_extract.rs` own alignment and
-  bundle/source reconstruction.
+  bundle/source reconstruction. The extractors split and read bundles; the
+  matching `src/ast_deobfuscate/<bundler>/` folders rewrite the AST and own the
+  shape and runtime detection both sides share.
 - `src/llm.rs` is the OpenAI-compatible client for `--rename-llm`.
 - `src/stack.rs` runs parsing and AST work on a thread whose stack is sized
   from the input (`run_on_sized_stack`), so deep nesting cannot overflow the
