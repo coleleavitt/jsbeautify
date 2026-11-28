@@ -1,29 +1,13 @@
 use super::*;
-use crate::ast_deobfuscate::semantic;
-#[cfg(test)]
-use oxc_allocator::Allocator;
-use oxc_codegen::Codegen;
-use oxc_parser::Parser;
-use oxc_span::SourceType;
-use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
+use crate::ast_deobfuscate::test_support::{assert_same_name_in_another_scope_is_untouched, run_collect_inline};
 
 fn run(code: &str) -> String {
-    let allocator = Allocator::default();
-    let ret = Parser::new(&allocator, code, SourceType::mjs()).parse();
-    let mut program = ret.program;
-    let mut collector = MethodCallForwarderCollector::new();
-    let state = DeobfuscateState::new();
-    let scoping = semantic::scoping(&program);
-    let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-    traverse_mut_with_ctx(&mut collector, &mut program, &mut ctx);
-    let fwds = collector.into_forwarders();
-    if !fwds.is_empty() {
-        let mut inliner = MethodCallForwarderInliner::new(fwds);
-        let scoping = semantic::scoping(&program);
-        let mut ctx = ReusableTraverseCtx::new(DeobfuscateState::new(), scoping, &allocator);
-        traverse_mut_with_ctx(&mut inliner, &mut program, &mut ctx);
-    }
-    Codegen::new().build(&program).code
+    run_collect_inline(
+        code,
+        MethodCallForwarderCollector::new(),
+        MethodCallForwarderCollector::into_forwarders,
+        MethodCallForwarderInliner::new,
+    )
 }
 
 #[test]
@@ -89,9 +73,10 @@ fn forwarder_used_as_a_value_or_with_defaults_is_kept() {
 
 #[test]
 fn same_name_in_another_scope_is_untouched() {
-    let out = run(
+    assert_same_name_in_another_scope_is_untouched(
+        run,
         "function f() { function p(a, b) { return a.push(b); } return p(x, 1); }\nfunction g(p) { return p(y, 2); }",
+        "x.push(1)",
+        "return p(y, 2)",
     );
-    assert!(out.contains("x.push(1)"), "got: {out}");
-    assert!(out.contains("return p(y, 2)"), "got: {out}");
 }

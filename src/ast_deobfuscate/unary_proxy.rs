@@ -184,33 +184,15 @@ impl<'a> Traverse<'a, DeobfuscateState> for UnaryProxyInliner {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ast_deobfuscate::semantic;
-    use oxc_allocator::Allocator;
-    use oxc_codegen::Codegen;
-    use oxc_parser::Parser;
-    use oxc_span::SourceType;
-    use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
+    use crate::ast_deobfuscate::test_support::{assert_same_name_in_another_scope_is_untouched, run_collect_inline};
 
     fn run(code: &str) -> String {
-        let allocator = Allocator::default();
-        let ret = Parser::new(&allocator, code, SourceType::mjs()).parse();
-        let mut program = ret.program;
-
-        let mut collector = UnaryProxyCollector::new();
-        let state = DeobfuscateState::new();
-        let scoping = semantic::scoping(&program);
-        let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-        traverse_mut_with_ctx(&mut collector, &mut program, &mut ctx);
-        let proxies = collector.get_proxies();
-
-        if !proxies.is_empty() {
-            let mut inliner = UnaryProxyInliner::new(proxies);
-            let scoping = semantic::scoping(&program);
-            let mut ctx = ReusableTraverseCtx::new(DeobfuscateState::new(), scoping, &allocator);
-            traverse_mut_with_ctx(&mut inliner, &mut program, &mut ctx);
-        }
-
-        Codegen::new().build(&program).code
+        run_collect_inline(
+            code,
+            UnaryProxyCollector::new(),
+            |c| c.get_proxies(),
+            UnaryProxyInliner::new,
+        )
     }
 
     #[test]
@@ -263,9 +245,11 @@ mod tests {
 
     #[test]
     fn same_name_in_another_scope_is_untouched() {
-        let out =
-            run("function f() { function neg(x) { return -x; } return neg(1); }\nfunction g(neg) { return neg(2); }");
-        assert!(out.contains("return -1"), "got: {out}");
-        assert!(out.contains("return neg(2)"), "got: {out}");
+        assert_same_name_in_another_scope_is_untouched(
+            run,
+            "function f() { function neg(x) { return -x; } return neg(1); }\nfunction g(neg) { return neg(2); }",
+            "return -1",
+            "return neg(2)",
+        );
     }
 }

@@ -1,37 +1,13 @@
 use super::*;
-use crate::ast_deobfuscate::{DeobfuscateState, semantic};
-#[cfg(test)]
-use oxc_allocator::Allocator;
-use oxc_codegen::Codegen;
-use oxc_parser::Parser;
-use oxc_span::SourceType;
-use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
+use crate::ast_deobfuscate::test_support::{assert_same_name_in_another_scope_is_untouched, run_collect_inline};
 
 fn run_operator_proxy(code: &str) -> String {
-    let allocator = Allocator::default();
-    let source_type = SourceType::mjs();
-    let ret = Parser::new(&allocator, code, source_type).parse();
-    let mut program = ret.program;
-
-    let mut collector = OperatorProxyCollector::new();
-    let state = DeobfuscateState::new();
-    let scoping = semantic::scoping(&program);
-    let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-
-    traverse_mut_with_ctx(&mut collector, &mut program, &mut ctx);
-
-    let proxies = collector.get_proxies();
-
-    if !proxies.is_empty() {
-        let mut inliner = OperatorProxyInliner::new(proxies);
-        let state = DeobfuscateState::new();
-        let scoping = semantic::scoping(&program);
-        let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-
-        traverse_mut_with_ctx(&mut inliner, &mut program, &mut ctx);
-    }
-
-    Codegen::new().build(&program).code
+    run_collect_inline(
+        code,
+        OperatorProxyCollector::new(),
+        |c| c.get_proxies(),
+        OperatorProxyInliner::new,
+    )
 }
 
 #[test]
@@ -98,9 +74,10 @@ fn proxy_used_as_a_value_is_kept() {
 
 #[test]
 fn same_name_in_another_scope_is_untouched() {
-    let output = run_operator_proxy(
+    assert_same_name_in_another_scope_is_untouched(
+        run_operator_proxy,
         "function f() { function add(a, b) { return a + b; } return add(1, 2); }\nfunction g(add) { return add(3, 4); }",
+        "return 1 + 2",
+        "return add(3, 4)",
     );
-    assert!(output.contains("return 1 + 2"), "got: {output}");
-    assert!(output.contains("return add(3, 4)"), "got: {output}");
 }

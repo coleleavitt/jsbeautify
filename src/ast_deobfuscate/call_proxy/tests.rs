@@ -1,37 +1,13 @@
 use super::*;
-use crate::ast_deobfuscate::{DeobfuscateState, semantic};
-#[cfg(test)]
-use oxc_allocator::Allocator;
-use oxc_codegen::Codegen;
-use oxc_parser::Parser;
-use oxc_span::SourceType;
-use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
+use crate::ast_deobfuscate::test_support::{assert_same_name_in_another_scope_is_untouched, run_collect_inline};
 
 fn run_call_proxy(code: &str) -> String {
-    let allocator = Allocator::default();
-    let source_type = SourceType::mjs();
-    let ret = Parser::new(&allocator, code, source_type).parse();
-    let mut program = ret.program;
-
-    let mut collector = CallProxyCollector::new();
-    let state = DeobfuscateState::new();
-    let scoping = semantic::scoping(&program);
-    let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-
-    traverse_mut_with_ctx(&mut collector, &mut program, &mut ctx);
-
-    let single_use = collector.get_single_use_proxies();
-
-    if !single_use.is_empty() {
-        let mut inliner = CallProxyInliner::new(single_use);
-        let state = DeobfuscateState::new();
-        let scoping = semantic::scoping(&program);
-        let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-
-        traverse_mut_with_ctx(&mut inliner, &mut program, &mut ctx);
-    }
-
-    Codegen::new().build(&program).code
+    run_collect_inline(
+        code,
+        CallProxyCollector::new(),
+        |c| c.get_single_use_proxies(),
+        CallProxyInliner::new,
+    )
 }
 
 #[test]
@@ -111,8 +87,10 @@ fn target_bound_differently_at_the_call_site_is_kept() {
 
 #[test]
 fn same_name_in_another_scope_is_untouched() {
-    let output =
-        run_call_proxy("function f() { function p(a) { return t(a); } return p(1); }\nfunction g(p) { return p(2); }");
-    assert!(output.contains("return t(1)"), "got: {output}");
-    assert!(output.contains("return p(2)"), "got: {output}");
+    assert_same_name_in_another_scope_is_untouched(
+        run_call_proxy,
+        "function f() { function p(a) { return t(a); } return p(1); }\nfunction g(p) { return p(2); }",
+        "return t(1)",
+        "return p(2)",
+    );
 }

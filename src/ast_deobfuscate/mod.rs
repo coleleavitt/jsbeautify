@@ -99,6 +99,8 @@ pub(crate) mod statement_split;
 pub(crate) mod string_array_self_defending;
 pub(crate) mod switch_true_converter;
 pub(crate) mod ternary_to_if_else;
+#[cfg(test)]
+pub(crate) mod test_support;
 pub(crate) mod trampoline;
 pub(crate) mod try_catch;
 pub(crate) mod turbopack;
