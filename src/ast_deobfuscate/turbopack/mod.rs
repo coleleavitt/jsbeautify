@@ -38,7 +38,7 @@
 //!   hooks, error classes, the functions those call in the one way every
 //!   runtime version does (`RUNTIME_CALLS`), members whose meaning changed
 //!   between versions by what is installed (`b`, `w`, …), functions found by a
-//!   message only they contain (`RUNTIME_FUNCTION_ANCHORS` in `collector.rs`),
+//!   message only they contain (`RUNTIME_FUNCTION_ANCHORS` in `collector/runtime.rs`),
 //!   and the Node.js runtime's `module.exports = (sourcePath) => ({ m, c })`;
 //! - in the worker entrypoint (`turbopack-worker-<hash>.js`), `abort`, `params`,
 //!   `param` and `chunkUrls`;
