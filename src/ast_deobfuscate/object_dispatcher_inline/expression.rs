@@ -4,9 +4,9 @@ use oxc_syntax::number::NumberBase;
 
 use crate::ast_deobfuscate::state::ReturnValue;
 
-use super::{Ctx, DispatcherInliner};
+use super::{Ctx, ObjectDispatcherInliner};
 
-impl DispatcherInliner {
+impl ObjectDispatcherInliner {
     pub(super) fn create_expression_from_return_value<'a>(
         return_value: &ReturnValue,
         ctx: &mut Ctx<'a>,

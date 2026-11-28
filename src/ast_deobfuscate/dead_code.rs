@@ -1,3 +1,9 @@
+//! Unreachable control-flow removal.
+//!
+//! Drops code that can never run, judged by literal tests and unconditional
+//! jumps. It never looks at whether a binding is read; removing unused
+//! bindings is [`super::dead_var_elimination`]'s job.
+
 use oxc_allocator::{TakeIn, Vec as OxcVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, BindingPattern, BlockStatement, Class, Expression, Function, Ident, Statement,

@@ -40,31 +40,35 @@ impl AstDeobfuscator {
         );
 
         mem_ck("enter Phase 1 (control-flow unflatten)");
-        eprintln!("[DEOBFUSCATE] Phase 1: SemanticBuilder for control_flow_unflattener");
+        eprintln!("[DEOBFUSCATE] Phase 1: SemanticBuilder for split_order_unflattener");
         let scoping = semantic::refresh(program, ctx.into_scoping(), self.self_defending_string_array.changed());
         let mut ctx = ReusableTraverseCtx::new(DeobfuscateState::new(), scoping, allocator);
 
-        eprintln!("[DEOBFUSCATE] Phase 1: Running control_flow_unflattener");
-        traverse_mut_with_ctx(&mut self.control_flow_unflattener, program, &mut ctx);
+        eprintln!("[DEOBFUSCATE] Phase 1: Running split_order_unflattener");
+        traverse_mut_with_ctx(&mut self.split_order_unflattener, program, &mut ctx);
         eprintln!(
             "[DEOBFUSCATE] Phase 1: Unflattened {} control-flow loops",
-            self.control_flow_unflattener.rewrites()
+            self.split_order_unflattener.rewrites()
         );
-        eprintln!("[DEOBFUSCATE] Phase 1: control_flow_unflattener DONE");
+        eprintln!("[DEOBFUSCATE] Phase 1: split_order_unflattener DONE");
 
-        eprintln!("[DEOBFUSCATE] Phase 3: SemanticBuilder for dispatcher_inliner");
-        let scoping = semantic::refresh(program, ctx.into_scoping(), self.control_flow_unflattener.changed());
+        eprintln!("[DEOBFUSCATE] Phase 3: SemanticBuilder for object_dispatcher_inliner");
+        let scoping = semantic::refresh(program, ctx.into_scoping(), self.split_order_unflattener.changed());
         let mut ctx = ReusableTraverseCtx::new(DeobfuscateState::new(), scoping, allocator);
 
         mem_ck("enter Phase 3 (dispatcher)");
-        eprintln!("[DEOBFUSCATE] Phase 3: Running dispatcher_inliner");
-        traverse_mut_with_ctx(&mut self.dispatcher_inliner, program, &mut ctx);
+        eprintln!("[DEOBFUSCATE] Phase 3: Running object_dispatcher_inliner");
+        traverse_mut_with_ctx(&mut self.object_dispatcher_inliner, program, &mut ctx);
         eprintln!(
             "[DEOBFUSCATE] Phase 3: Inlined {} dispatcher calls",
-            self.dispatcher_inliner.rewrites()
+            self.object_dispatcher_inliner.rewrites()
         );
         eprintln!("[DEOBFUSCATE] Phase 3: DONE");
-        semantic::refresh(program, ctx.into_scoping(), self.dispatcher_inliner.rewrites() > 0)
+        semantic::refresh(
+            program,
+            ctx.into_scoping(),
+            self.object_dispatcher_inliner.rewrites() > 0,
+        )
     }
 
     /// Phases 4–5e. Each proxy collector only reads, so it shares the scoping

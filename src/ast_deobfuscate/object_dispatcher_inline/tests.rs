@@ -7,13 +7,13 @@ use oxc_codegen::Codegen;
 use oxc_parser::Parser;
 use oxc_span::SourceType;
 
-fn run_dispatcher_inliner(code: &str) -> (String, DispatcherInliner) {
+fn run_dispatcher_inliner(code: &str) -> (String, ObjectDispatcherInliner) {
     let allocator = Allocator::default();
     let source_type = SourceType::mjs();
     let ret = Parser::new(&allocator, code, source_type).parse();
     let mut program = ret.program;
 
-    let mut inliner = DispatcherInliner::new();
+    let mut inliner = ObjectDispatcherInliner::new();
     let state = DeobfuscateState::new();
     let scoping = semantic::scoping(&program);
     let mut ctx = oxc_traverse::ReusableTraverseCtx::new(state, scoping, &allocator);

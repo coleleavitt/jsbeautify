@@ -6,9 +6,9 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::ast_deobfuscate::state::{DispatcherInfo, FunctionInfo, ReturnValue};
 
-use super::DispatcherInliner;
+use super::ObjectDispatcherInliner;
 
-impl DispatcherInliner {
+impl ObjectDispatcherInliner {
     pub(super) fn detect_dispatcher_pattern(&mut self, var_decl: &VariableDeclaration<'_>) -> Option<DispatcherInfo> {
         if var_decl.declarations.len() != 1 {
             return None;

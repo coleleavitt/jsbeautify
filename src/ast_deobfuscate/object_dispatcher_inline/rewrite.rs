@@ -2,9 +2,9 @@ use oxc_ast::ast::{CallExpression, Expression, IdentifierReference};
 
 use crate::ast_deobfuscate::state::DispatcherInfo;
 
-use super::{Ctx, DispatcherInliner};
+use super::{Ctx, ObjectDispatcherInliner};
 
-impl DispatcherInliner {
+impl ObjectDispatcherInliner {
     fn dispatcher_of(&self, object: &IdentifierReference<'_>, ctx: &Ctx<'_>) -> Option<&DispatcherInfo> {
         let symbol = ctx.scoping().get_reference(object.reference_id()).symbol_id()?;
         self.detected_dispatchers.get(&symbol)

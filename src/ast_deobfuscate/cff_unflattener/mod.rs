@@ -11,6 +11,9 @@
 //! body has no `return`, declaration or args-parameter use is spliced as bare
 //! statements; every other call becomes an arrow IIFE, which keeps the call
 //! site's `this` and binds the args parameter locally.
+//!
+//! The `"2|0|1".split('|')` order-string loops are restored by
+//! [`super::split_order_unflatten`] instead.
 
 use oxc_allocator::Vec as OxcVec;
 use oxc_ast::ast::Statement;

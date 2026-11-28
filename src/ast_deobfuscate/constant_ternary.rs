@@ -1,3 +1,10 @@
+//! Folds conditional expressions whose test is a literal.
+//!
+//! `true ? a : b` becomes `a`, and the same holds for number, string and
+//! `null` tests. Ternaries with a non-literal test are left alone; turning
+//! statement ternaries into `if`/`else` for readability is
+//! [`super::ternary_to_if_else`]'s job.
+
 use oxc_ast::ast::Expression;
 use oxc_traverse::{Traverse, TraverseCtx};
 
@@ -5,11 +12,11 @@ use crate::ast_deobfuscate::state::DeobfuscateState;
 
 pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 
-pub struct TernarySimplifier {
+pub struct ConstantTernarySimplifier {
     rewrites: usize,
 }
 
-impl TernarySimplifier {
+impl ConstantTernarySimplifier {
     #[must_use]
     pub const fn new() -> Self {
         Self { rewrites: 0 }
@@ -31,13 +38,13 @@ impl TernarySimplifier {
     }
 }
 
-impl Default for TernarySimplifier {
+impl Default for ConstantTernarySimplifier {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<'a> Traverse<'a, DeobfuscateState> for TernarySimplifier {
+impl<'a> Traverse<'a, DeobfuscateState> for ConstantTernarySimplifier {
     fn exit_expression(&mut self, expr: &mut Expression<'a>, ctx: &mut Ctx<'a>) {
         if let Expression::ConditionalExpression(cond) = expr
             && let Some(condition_value) = self.get_constant_boolean(&cond.test)
@@ -72,13 +79,13 @@ mod tests {
     use oxc_span::SourceType;
     use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
 
-    fn run_ternary_simplifier(code: &str) -> String {
+    fn run_constant_ternary_simplifier(code: &str) -> String {
         let allocator = Allocator::default();
         let source_type = SourceType::mjs();
         let ret = Parser::new(&allocator, code, source_type).parse();
         let mut program = ret.program;
 
-        let mut simplifier = TernarySimplifier::new();
+        let mut simplifier = ConstantTernarySimplifier::new();
         let state = DeobfuscateState::new();
         let scoping = semantic::scoping(&program);
         let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
@@ -90,7 +97,7 @@ mod tests {
 
     #[test]
     fn test_simplify_true_ternary() {
-        let output = run_ternary_simplifier("var x = true ? 1 : 2;");
+        let output = run_constant_ternary_simplifier("var x = true ? 1 : 2;");
         eprintln!("Output: {output}");
         assert!(
             output.contains("= 1") || output.contains("=1"),
@@ -101,7 +108,7 @@ mod tests {
 
     #[test]
     fn test_simplify_false_ternary() {
-        let output = run_ternary_simplifier("var x = false ? 1 : 2;");
+        let output = run_constant_ternary_simplifier("var x = false ? 1 : 2;");
         eprintln!("Output: {output}");
         assert!(
             output.contains("= 2") || output.contains("=2"),
@@ -112,7 +119,7 @@ mod tests {
 
     #[test]
     fn test_simplify_truthy_number() {
-        let output = run_ternary_simplifier("var x = 1 ? 'yes' : 'no';");
+        let output = run_constant_ternary_simplifier("var x = 1 ? 'yes' : 'no';");
         eprintln!("Output: {output}");
         assert!(
             output.contains("yes"),
@@ -122,7 +129,7 @@ mod tests {
 
     #[test]
     fn test_simplify_falsy_zero() {
-        let output = run_ternary_simplifier("var x = 0 ? 'yes' : 'no';");
+        let output = run_constant_ternary_simplifier("var x = 0 ? 'yes' : 'no';");
         eprintln!("Output: {output}");
         assert!(
             output.contains("no"),
@@ -132,7 +139,7 @@ mod tests {
 
     #[test]
     fn test_preserve_non_constant() {
-        let output = run_ternary_simplifier("var x = condition ? 1 : 2;");
+        let output = run_constant_ternary_simplifier("var x = condition ? 1 : 2;");
         eprintln!("Output: {output}");
         assert!(
             output.contains('?'),

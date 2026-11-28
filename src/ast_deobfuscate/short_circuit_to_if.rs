@@ -1,3 +1,9 @@
+//! Shared rewrite of short-circuit expression statements into `if`.
+//!
+//! `x && y;` becomes `if (x) { y; }` and `x || y;` becomes `if (!x) { y; }`.
+//! This is a helper, not a pass: [`super::statement_split`],
+//! [`super::minifier_idioms`] and [`super::ternary_to_if_else`] call it.
+
 use oxc_allocator::Vec as OxcVec;
 use oxc_ast::ast::{
     BinaryOperator, Expression, IfStatement, LogicalExpression, LogicalOperator, Statement, UnaryOperator,

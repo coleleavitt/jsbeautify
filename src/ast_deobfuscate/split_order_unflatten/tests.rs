@@ -9,7 +9,7 @@ use oxc_traverse::{ReusableTraverseCtx, traverse_mut_with_ctx};
 fn run_with(code: &str, source_type: SourceType) -> (String, usize) {
     let allocator = Allocator::default();
     let mut program = Parser::new(&allocator, code, source_type).parse().program;
-    let mut unflattener = ControlFlowUnflattener::new();
+    let mut unflattener = SplitOrderUnflattener::new();
     let scoping = semantic::scoping(&program);
     let mut ctx = ReusableTraverseCtx::new(DeobfuscateState::new(), scoping, &allocator);
     traverse_mut_with_ctx(&mut unflattener, &mut program, &mut ctx);

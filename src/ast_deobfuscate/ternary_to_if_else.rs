@@ -1,4 +1,8 @@
-//! Ternary-to-if/else conversion pass
+//! Ternary-to-if/else conversion pass.
+//!
+//! This is a readability rewrite: it never evaluates the test. Ternaries with a
+//! literal test are folded by [`super::constant_ternary`], and `x && y;` /
+//! `x || y;` statements are rewritten by [`super::short_circuit_to_if`].
 //!
 //! Converts standalone ternary expression statements into if/else statements
 //! for improved readability. For example:

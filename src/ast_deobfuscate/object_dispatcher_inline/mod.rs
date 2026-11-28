@@ -1,6 +1,8 @@
-//! Dispatcher inlining pass
+//! Object-literal dispatcher inlining pass.
 //!
-//! Detects and inlines dispatcher object patterns:
+//! Unlike [`super::dispatch_inliner`], which resolves string-array factory
+//! lookups like `x19()[CONST]`, this pass inlines calls through an object
+//! literal whose properties are functions:
 //! ```js
 //! var d = { "a": function() { return 1; }, "b": function() { return 2; } };
 //! d["a"](); // Inlined to: 1
@@ -28,14 +30,14 @@ mod detection;
 mod expression;
 mod rewrite;
 
-pub struct DispatcherInliner {
+pub struct ObjectDispatcherInliner {
     rewrites: usize,
     /// Bindings whose every reference is the object of a member call.
     call_only: FxHashSet<SymbolId>,
     detected_dispatchers: FxHashMap<SymbolId, DispatcherInfo>,
 }
 
-impl DispatcherInliner {
+impl ObjectDispatcherInliner {
     #[must_use]
     pub fn new() -> Self {
         Self {
@@ -51,7 +53,7 @@ impl DispatcherInliner {
     }
 }
 
-impl Default for DispatcherInliner {
+impl Default for ObjectDispatcherInliner {
     fn default() -> Self {
         Self::new()
     }
@@ -87,7 +89,7 @@ fn literal_arguments(arguments: &[Argument<'_>]) -> bool {
     })
 }
 
-impl<'a> Traverse<'a, DeobfuscateState> for DispatcherInliner {
+impl<'a> Traverse<'a, DeobfuscateState> for ObjectDispatcherInliner {
     fn enter_program(&mut self, program: &mut Program<'a>, ctx: &mut Ctx<'a>) {
         let scoping = ctx.scoping();
         let mut objects = MemberCallObjects {

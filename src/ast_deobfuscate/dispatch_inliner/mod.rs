@@ -21,6 +21,9 @@
 //! Then replaces `x19()[5]` with `"BE"` (the string at index 5).
 //! Also resolves index constants: `var CONST = 1 + OTHER;` or `CONST = 2;`.
 //!
+//! Calls through an object literal of functions (`d["a"]()`) are handled by
+//! [`super::object_dispatcher_inline`] instead.
+//!
 //! Factories, constants and call sites are matched by `SymbolId` (an
 //! undeclared global by its unresolved references), never by name. A
 //! binding qualifies only when nothing but its own definition can give it a

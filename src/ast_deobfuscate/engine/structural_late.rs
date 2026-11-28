@@ -167,15 +167,15 @@ impl AstDeobfuscator {
         traverse_mut_with_ctx(&mut self.array_unpacker, program, &mut ctx);
         eprintln!("[DEOBFUSCATE] Phase 10: Running dynamic_property_converter");
         traverse_mut_with_ctx(&mut self.dynamic_property_converter, program, &mut ctx);
-        eprintln!("[DEOBFUSCATE] Phase 10: Running ternary_simplifier");
-        traverse_mut_with_ctx(&mut self.ternary_simplifier, program, &mut ctx);
+        eprintln!("[DEOBFUSCATE] Phase 10: Running constant_ternary_simplifier");
+        traverse_mut_with_ctx(&mut self.constant_ternary_simplifier, program, &mut ctx);
         eprintln!("[DEOBFUSCATE] Phase 10: Running try_catch_remover");
         traverse_mut_with_ctx(&mut self.try_catch_remover, program, &mut ctx);
         eprintln!(
             "[DEOBFUSCATE] Phase 10: Unpacked {} array accesses, converted {} dynamic properties, simplified {} ternaries, removed {} try/catch wrappers",
             self.array_unpacker.rewrites(),
             self.dynamic_property_converter.rewrites(),
-            self.ternary_simplifier.rewrites(),
+            self.constant_ternary_simplifier.rewrites(),
             self.try_catch_remover.rewrites()
         );
         eprintln!("[DEOBFUSCATE] Phase 10: DONE");
@@ -236,7 +236,7 @@ impl AstDeobfuscator {
     const fn phase_10_rewrites(&self) -> usize {
         self.array_unpacker.rewrites()
             + self.dynamic_property_converter.rewrites()
-            + self.ternary_simplifier.rewrites()
+            + self.constant_ternary_simplifier.rewrites()
             + self.try_catch_remover.rewrites()
     }
 

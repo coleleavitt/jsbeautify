@@ -1,7 +1,9 @@
-//! Control flow unflattening pass
+//! Split-order control-flow unflattening pass.
 //!
-//! Restores the dispatch loops javascript-obfuscator emits for flattened
-//! blocks:
+//! Restores the `"2|0|1".split('|')` dispatch loops javascript-obfuscator
+//! emits for flattened blocks. Dispatcher-function calls such as
+//! `D(LABEL, args)` are inlined by [`super::cff_unflattener`] instead.
+//!
 //! ```js
 //! // Obfuscated (flattened)
 //! var _flow = "2|0|1".split('|'), _i = 0;
@@ -37,12 +39,12 @@ pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 
 mod analysis;
 
-pub struct ControlFlowUnflattener {
+pub struct SplitOrderUnflattener {
     rewrites: usize,
     script: bool,
 }
 
-impl ControlFlowUnflattener {
+impl SplitOrderUnflattener {
     #[must_use]
     pub const fn new() -> Self {
         Self {
@@ -62,13 +64,13 @@ impl ControlFlowUnflattener {
     }
 }
 
-impl Default for ControlFlowUnflattener {
+impl Default for SplitOrderUnflattener {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<'a> Traverse<'a, DeobfuscateState> for ControlFlowUnflattener {
+impl<'a> Traverse<'a, DeobfuscateState> for SplitOrderUnflattener {
     fn enter_program(&mut self, program: &mut Program<'a>, _ctx: &mut Ctx<'a>) {
         self.script = program.source_type.is_script();
     }
