@@ -10,7 +10,6 @@ mod types;
 
 pub use collector::CallProxyCollector;
 pub use inliner::CallProxyInliner;
-pub use types::CallProxyInfo;
 
 #[cfg(test)]
 mod tests;

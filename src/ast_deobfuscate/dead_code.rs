@@ -8,7 +8,6 @@ use oxc_semantic::ScopeFlags;
 use oxc_span::SPAN;
 use oxc_traverse::{Traverse, TraverseCtx};
 
-use crate::ast_deobfuscate::pass::counter_pass;
 use crate::ast_deobfuscate::state::DeobfuscateState;
 
 pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
@@ -17,11 +16,15 @@ pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 /// statements after an unconditional jump. Dropped code may still declare
 /// hoisted bindings, so its `var` names are kept as a bare `var` statement and
 /// unreachable function, class and lexical declarations are kept verbatim.
-pub struct DeadCodeEliminator {
-    rewrites: usize,
-}
+#[derive(Default)]
+pub struct DeadCodeEliminator;
 
-counter_pass!(DeadCodeEliminator, rewrites, rewrites);
+impl DeadCodeEliminator {
+    #[must_use]
+    pub const fn new() -> Self {
+        Self
+    }
+}
 
 /// `ToBoolean` of a literal test, or `None` when the test is not a literal.
 fn literal_truthiness(expr: &Expression<'_>) -> Option<bool> {
@@ -163,7 +166,6 @@ impl<'a> Traverse<'a, DeobfuscateState> for DeadCodeEliminator {
             _ => return,
         };
         if let Some(replacement) = replacement {
-            self.rewrites += 1;
             *stmt = replacement;
         }
     }
@@ -191,7 +193,6 @@ impl<'a> Traverse<'a, DeobfuscateState> for DeadCodeEliminator {
             }
         }
         body.extend(hoisted.into_statement(ctx));
-        self.rewrites += 1;
         block.body = body;
     }
 }
@@ -218,10 +219,6 @@ mod tests {
         traverse_mut_with_ctx(&mut eliminator, &mut program, &mut ctx);
 
         Codegen::new().build(&program).code
-    }
-
-    fn run_dce(code: &str) -> String {
-        run_dce_with(code, SourceType::mjs())
     }
 
     fn normalized(code: &str) -> String {

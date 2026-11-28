@@ -9,26 +9,17 @@ pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 
 pub struct BooleanLiteralConverter {
     rewrites: usize,
-    double_negation_count: usize,
 }
 
 impl BooleanLiteralConverter {
     #[must_use]
     pub const fn new() -> Self {
-        Self {
-            rewrites: 0,
-            double_negation_count: 0,
-        }
+        Self { rewrites: 0 }
     }
 
     #[must_use]
     pub const fn rewrites(&self) -> usize {
         self.rewrites
-    }
-
-    #[must_use]
-    pub const fn double_negation_count(&self) -> usize {
-        self.double_negation_count
     }
 }
 
@@ -51,7 +42,6 @@ impl<'a> Traverse<'a, DeobfuscateState> for BooleanLiteralConverter {
         if let Expression::UnaryExpression(inner) = &unary.argument
             && inner.operator == UnaryOperator::LogicalNot
         {
-            self.double_negation_count += 1;
             // Do NOT rewrite !!x — it's idiomatic JavaScript
             return;
         }
@@ -171,24 +161,9 @@ mod tests {
     }
 
     #[test]
-    fn test_counts_double_negation() {
-        let allocator = Allocator::default();
-        let source_type = SourceType::mjs();
-        let code = "var x = !!y; var z = !!w;";
-        let ret = Parser::new(&allocator, code, source_type).parse();
-        let mut program = ret.program;
-
-        let mut converter = BooleanLiteralConverter::new();
-        let state = DeobfuscateState::new();
-        let scoping = semantic::scoping(&program);
-        let mut ctx = ReusableTraverseCtx::new(state, scoping, &allocator);
-
-        traverse_mut_with_ctx(&mut converter, &mut program, &mut ctx);
-
-        let output = Codegen::new().build(&program).code;
-        eprintln!("Output: {output}");
+    fn test_preserves_double_negation() {
+        let output = run_boolean_literals("var x = !!y; var z = !!w;");
         assert!(output.contains("!!y"), "Should preserve !!y, got: {output}");
         assert!(output.contains("!!w"), "Should preserve !!w, got: {output}");
-        assert_eq!(converter.double_negation_count(), 2, "Expected 2 double-negations");
     }
 }

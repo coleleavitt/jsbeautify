@@ -1,6 +1,6 @@
 use oxc_allocator::Vec as OxcVec;
 use oxc_ast::ast::{BindingPattern, Expression, Statement, VariableDeclarator};
-use rustc_hash::FxHashMap;
+use rustc_hash::FxHashSet;
 
 use super::extraction::try_extract_dispatcher;
 use super::types::{DispatcherInfo, DispatcherMap};
@@ -232,7 +232,7 @@ fn check_var_declarator(declarator: &VariableDeclarator<'_>, map: &mut Dispatche
                     alt_name: Some(info.name.clone()),
                     state_param: info.state_param.clone(),
                     args_param: info.args_param.clone(),
-                    cases: FxHashMap::default(),
+                    cases: FxHashSet::default(),
                     has_default: info.has_default,
                 },
             );

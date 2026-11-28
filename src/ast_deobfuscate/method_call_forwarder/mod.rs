@@ -31,7 +31,6 @@ mod types;
 
 pub use collector::MethodCallForwarderCollector;
 pub use inliner::MethodCallForwarderInliner;
-pub use types::MethodForwarderInfo;
 
 #[cfg(test)]
 mod tests;

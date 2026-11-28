@@ -43,7 +43,6 @@ mod types;
 
 pub use collector::TrampolineCollector;
 pub use inliner::TrampolineInliner;
-pub use types::TrampolineInfo;
 
 #[cfg(test)]
 mod tests;

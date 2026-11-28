@@ -36,7 +36,7 @@ pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 pub type ExportNameMap = FxHashMap<SymbolId, String>;
 
 mod collector;
-pub(crate) mod names;
+pub mod names;
 mod unique;
 
 pub use collector::ExportNameCollector;

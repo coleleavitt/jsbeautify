@@ -4,7 +4,7 @@ description: >-
   Reviews new or changed AST deobfuscation passes for RUNTIME-SEMANTIC SOUNDNESS:
   does the transform preserve observable program behavior on every input? Use
   PROACTIVELY after writing or modifying any pass under src/ast_deobfuscate/, any
-  renamer (bun_*_renamer, deterministic_rename, heuristic_rename, class_name_renamer),
+  renamer (bun_*_renamer, heuristic_rename, class_name_renamer),
   or anything that reads/writes scopes, SymbolId, bindings, or reachable eval. The
   whole point of this tool is behavior-preserving transformation — an unsound pass
   silently corrupts the user's deobfuscated output, which is worse than no pass at all.

@@ -1,4 +1,4 @@
-#[cfg(test)]
+use super::charset::BunAlphabet;
 use super::*;
 
 #[test]

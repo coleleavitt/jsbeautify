@@ -7,7 +7,6 @@ use oxc_span::SourceType;
 use super::SourcemapParser;
 
 pub(super) struct IdentifierCollector<'a> {
-    #[allow(dead_code)]
     source: &'a str,
     line_starts: Vec<u32>,
     identifiers: Vec<(u32, u32, String)>,

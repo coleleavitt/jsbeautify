@@ -26,11 +26,6 @@ impl ClassNameCollector {
         self.name_map
     }
 
-    #[must_use]
-    pub const fn map(&self) -> &ClassNameMap {
-        &self.name_map
-    }
-
     fn real_name_from_class<'a>(class: &Class<'a>, mangled: &str) -> Option<&'a str> {
         // Skip if already a long readable name
         if mangled.len() > 5 && mangled.chars().any(|c| c.is_ascii_lowercase()) {

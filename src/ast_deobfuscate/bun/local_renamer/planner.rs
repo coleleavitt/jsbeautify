@@ -25,9 +25,6 @@ use crate::ast_deobfuscate::scope_tree::ScopeTree;
 ///   readable name is blocked in any scope whose subtree references that name as
 ///   a free variable, so a rename can never *capture* a global (e.g. naming a
 ///   local `crypto` next to a free `crypto`).
-// The Fx* hashers are deliberate (perf + determinism); generalizing the public
-// signature over arbitrary hashers would force every caller to be generic too.
-#[allow(clippy::implicit_hasher)]
 #[must_use]
 pub fn plan_local_renames(
     scoping: &Scoping,
@@ -60,7 +57,6 @@ pub fn plan_local_renames(
 ///   while the name is blocked on the path and otherwise its next position. The
 ///   first free slot `>= counter` is the first leaf `> r`, found in
 ///   `O(log slots)` instead of probing slot after slot.
-#[allow(clippy::implicit_hasher, clippy::too_many_lines)]
 #[must_use]
 pub fn plan_local_renames_with_stats(
     scoping: &Scoping,
@@ -73,7 +69,6 @@ pub fn plan_local_renames_with_stats(
     let started = Instant::now();
     let mut stats = LocalRenamePlanStats {
         symbols: scoping.symbols_len(),
-        references: scoping.references_len(),
         scopes: scoping.scopes_len(),
         ..LocalRenamePlanStats::default()
     };

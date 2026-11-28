@@ -29,11 +29,6 @@ impl DeadVarEliminator {
         }
     }
 
-    #[must_use]
-    pub const fn has_changed(&self) -> bool {
-        self.removed_declarators > 0
-    }
-
     /// Removed variable declarators and function declarations.
     #[must_use]
     pub const fn removed_declarators(&self) -> usize {

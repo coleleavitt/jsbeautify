@@ -10,7 +10,6 @@ mod types;
 
 pub use collector::OperatorProxyCollector;
 pub use inliner::OperatorProxyInliner;
-pub use types::OperatorProxyInfo;
 
 #[cfg(test)]
 mod tests;

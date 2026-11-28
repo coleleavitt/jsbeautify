@@ -53,13 +53,6 @@ mod types;
 pub use collector::BunRuntimeCollector;
 pub use types::{BunHelper, BunHelperMap, BundleRuntime, Bundler};
 
-/// Parses `source` and detects its runtime helpers and the bundler they
-/// identify, as the deobfuscation pipeline does in Phase 0.9.
-#[must_use]
-pub fn detect_bundle_runtime(source: &str) -> BundleRuntime {
-    with_bundle_runtime(source, |_, _, collector| collector.into_runtime())
-}
-
 /// Parses `source`, detects its runtime helpers, and hands the program, its
 /// scoping, and the collector (whose helper symbols resolve in that scoping)
 /// to `inspect`.
@@ -127,7 +120,7 @@ mod tests {
     }
 
     fn bundler(code: &str) -> Option<Bundler> {
-        detect_bundle_runtime(code).bundler
+        with_bundle_runtime(code, |_, _, collector| collector.into_runtime()).bundler
     }
 
     /// The helper names `code` maps, sorted, with their canonical names.

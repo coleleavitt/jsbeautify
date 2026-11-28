@@ -435,7 +435,6 @@ impl ChunkDetector {
         Ok(())
     }
 
-    #[allow(clippy::too_many_lines)]
     fn extract_object_literal(
         &self,
         tokens: &[Token],

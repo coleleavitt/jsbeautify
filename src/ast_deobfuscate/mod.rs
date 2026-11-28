@@ -17,13 +17,6 @@
 //! use jsbeautify::ast_deobfuscate::ConstantFolder;
 //! ```
 
-// Private module hubs intentionally re-export selected sibling items for the
-// engine. Once those hubs are crate-private, some compatibility re-exports are
-// not used in every target. Dormant recon and optional pass modules are kept
-// compiled for their unit tests and planned pipeline integration; their module-
-// scoped dead-code allowances do not hide diagnostics elsewhere in the crate.
-#![allow(unused_imports)]
-
 /// `eprintln!` that only prints under `JSB_TRACE_DEOB=1`. Use it for
 /// per-node and per-occurrence pass logging; the engine keeps one summary
 /// line per phase on stderr in normal runs.
@@ -36,54 +29,38 @@ macro_rules! deob_trace {
 }
 
 pub(crate) mod akamai;
-#[allow(dead_code)]
 pub(crate) mod algebraic_simplify;
 pub(crate) mod angular;
 pub(crate) mod annex_b;
 pub(crate) mod apply_call_simplifier;
 pub(crate) mod array_coerce_fold;
-#[allow(dead_code)]
 pub(crate) mod array_unpack;
-#[allow(dead_code)]
 pub(crate) mod boolean_literals;
 pub(crate) mod bun;
-#[allow(dead_code)]
 pub(crate) mod call_proxy;
 pub(crate) mod call_sites;
 pub(crate) mod call_this_simplifier;
 pub(crate) mod cff_unflattener;
-#[allow(dead_code)]
 pub(crate) mod class_name_renamer;
 pub(crate) mod comma_return_simplifier;
 pub(crate) mod concat_canonicaliser;
-#[allow(dead_code)]
 pub(crate) mod constant_folding;
-#[allow(dead_code)]
 pub(crate) mod control_flow_unflatten;
-#[allow(dead_code)]
 pub(crate) mod dead_code;
-#[allow(dead_code)]
 pub(crate) mod dead_var_elimination;
 pub(crate) mod default_export;
-#[allow(dead_code)]
-pub(crate) mod deterministic_rename;
 pub(crate) mod dispatch_inliner;
-#[allow(dead_code)]
 pub(crate) mod dispatcher_detector;
-#[allow(dead_code)]
 pub(crate) mod dispatcher_inline;
 pub(crate) mod dowhile_switch_cleaner;
 pub(crate) mod dowhile_switch_detector;
 pub(crate) mod dyn_concat_resolver;
-#[allow(dead_code)]
 pub(crate) mod dynamic_property;
 pub(crate) mod empty_statement_cleanup;
 pub(crate) mod encrypted_eval;
-#[allow(dead_code)]
 pub(crate) mod expression_simplify;
 pub(crate) mod fromcharcode_fold;
 pub(crate) mod function_context;
-#[allow(dead_code)]
 pub(crate) mod function_inline;
 pub(crate) mod heuristic_rename;
 pub(crate) mod iife_unwrap;
@@ -96,9 +73,7 @@ pub(crate) mod method_call_forwarder;
 pub(crate) mod minifier_idioms;
 pub(crate) mod multi_var_split;
 pub(crate) mod nullish_coalescing_simplifier;
-#[allow(dead_code)]
 pub(crate) mod object_sparsing;
-#[allow(dead_code)]
 pub(crate) mod operator_proxy;
 pub(crate) mod optional_chaining_normalizer;
 pub(crate) mod param_heuristic;
@@ -122,26 +97,19 @@ pub(crate) mod state;
 pub(crate) mod statement_split;
 pub(crate) mod string_array_self_defending;
 pub(crate) mod switch_true_converter;
-#[allow(dead_code)]
 pub(crate) mod ternary;
 pub(crate) mod ternary_to_if_else;
 pub(crate) mod trampoline;
-#[allow(dead_code)]
 pub(crate) mod try_catch;
 pub(crate) mod turbopack;
 pub(crate) mod unary_proxy;
-#[allow(dead_code)]
 pub(crate) mod variable_rename;
-#[allow(dead_code)]
 pub(crate) mod void_replacer;
 pub(crate) mod webpack;
 pub(crate) mod window_alias_propagator;
 pub(crate) mod with_scope;
 
-pub(crate) use akamai::{
-    AkamaiDeobfuscator, AkamaiDetector, BooleanArithmeticFolder, EqualityProxyUnwrapper, StackTrackerRemover,
-    UndefinedPatternNormalizer,
-};
+pub(crate) use akamai::AkamaiDeobfuscator;
 pub(crate) use algebraic_simplify::AlgebraicSimplifier;
 pub(crate) use apply_call_simplifier::ApplyCallSimplifier;
 pub(crate) use array_coerce_fold::ArrayCoerceFold;
@@ -160,10 +128,9 @@ pub(crate) use concat_canonicaliser::ConcatCanonicaliser;
 pub(crate) use constant_folding::ConstantFolder;
 pub(crate) use control_flow_unflatten::ControlFlowUnflattener;
 pub(crate) use dead_code::DeadCodeEliminator;
-pub(crate) use dead_var_elimination::{DeadVarCollector, DeadVarEliminator, DeadVarSweepResult, eliminate_dead_vars};
-pub(crate) use deterministic_rename::DeterministicRenamer;
+pub(crate) use dead_var_elimination::eliminate_dead_vars;
 pub(crate) use dispatch_inliner::{DispatchInlinerCollector, DispatchInlinerRewriter};
-pub(crate) use dispatcher_detector::{CaseInfo, DispatcherDetector, DispatcherInfo, DispatcherMap};
+pub(crate) use dispatcher_detector::DispatcherDetector;
 pub(crate) use dispatcher_inline::DispatcherInliner;
 pub(crate) use dowhile_switch_cleaner::DoWhileSwitchCleaner;
 pub(crate) use dyn_concat_resolver::DynConcatResolver;

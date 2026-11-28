@@ -7,10 +7,6 @@ use super::{ConstantFolder, Ctx};
 
 const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
 
-fn is_safe_integer(val: f64) -> bool {
-    val.fract() == 0.0 && val.abs() <= MAX_SAFE_INTEGER
-}
-
 fn is_in_range(val: f64) -> bool {
     val.abs() <= MAX_SAFE_INTEGER
 }

@@ -68,20 +68,18 @@ mod orchestrator;
 mod stack_tracker;
 mod undefined_pattern;
 
-pub use boolean_arithmetic::BooleanArithmeticFolder;
-pub use detector::AkamaiDetector;
-pub use equality_proxy::EqualityProxyUnwrapper;
 pub use orchestrator::AkamaiDeobfuscator;
-pub use stack_tracker::StackTrackerRemover;
-pub use undefined_pattern::UndefinedPatternNormalizer;
 
 #[cfg(test)]
 mod tests {
-    use super::detector::walk_detector;
+    use super::boolean_arithmetic::BooleanArithmeticFolder;
+    use super::detector::{AkamaiDetector, walk_detector};
+    use super::equality_proxy::EqualityProxyUnwrapper;
+    use super::stack_tracker::StackTrackerRemover;
+    use super::undefined_pattern::UndefinedPatternNormalizer;
     use super::*;
     use crate::ast_deobfuscate::semantic;
     use oxc_allocator::Allocator;
-    use oxc_ast::ast::BinaryOperator;
     use oxc_codegen::Codegen;
     use oxc_parser::Parser;
     use oxc_span::SourceType;

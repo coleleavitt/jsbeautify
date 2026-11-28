@@ -43,11 +43,6 @@ impl VariableRenamer {
         self.kept = symbols;
     }
 
-    #[must_use]
-    pub const fn has_changed(&self) -> bool {
-        self.changed
-    }
-
     fn should_rename(name: &str) -> bool {
         if name.starts_with('_') && name.len() > 1 {
             let rest = &name[1..];

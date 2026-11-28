@@ -15,8 +15,7 @@ mod charset;
 mod extract;
 mod util;
 
-pub use charset::{BunAlphabet, DEFAULT_HEAD, DEFAULT_TAIL};
-pub use extract::{AlphabetExtractor, extract_alphabet_from_source};
+pub use extract::extract_alphabet_from_source;
 
 #[cfg(test)]
 mod tests;

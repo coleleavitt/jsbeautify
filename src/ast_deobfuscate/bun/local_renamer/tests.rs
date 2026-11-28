@@ -1,3 +1,4 @@
+use super::types::LocalRenamePlanStats;
 use super::*;
 use crate::ast_deobfuscate::rename_apply::SymbolRenamer;
 use crate::ast_deobfuscate::rename_guards::RenameGuardCollector;
@@ -247,10 +248,7 @@ fn stats_count_planned_symbols_and_match_plan_len() {
         stats.planned_symbols
     );
     // The scoping counts are populated (non-zero) for a non-empty program.
-    assert!(
-        stats.symbols > 0 && stats.scopes > 0 && stats.references > 0,
-        "stats: {stats:?}"
-    );
+    assert!(stats.symbols > 0 && stats.scopes > 0, "stats: {stats:?}");
 }
 
 #[test]

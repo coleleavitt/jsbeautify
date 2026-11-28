@@ -23,8 +23,8 @@ fn detects_simple_dispatcher() {
     assert_eq!(info.state_param, "s");
     assert_eq!(info.args_param, "a");
     assert_eq!(info.cases.len(), 2);
-    assert!(info.cases.contains_key("X"));
-    assert!(info.cases.contains_key("Y"));
+    assert!(info.cases.contains("X"));
+    assert!(info.cases.contains("Y"));
     assert!(!info.has_default);
     assert!(info.alt_name.is_none());
 }
@@ -47,7 +47,7 @@ fn detects_var_assigned_dispatcher() {
     assert_eq!(info.name, "F");
     assert_eq!(info.alt_name.as_deref(), Some("G"));
     assert_eq!(info.cases.len(), 1);
-    assert!(info.cases.contains_key("X"));
+    assert!(info.cases.contains("X"));
 }
 
 #[test]

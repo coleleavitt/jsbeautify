@@ -45,6 +45,7 @@ impl BunAlphabet {
     /// This is Bun's `numberToMinifiedName` algorithm:
     /// - First char: slot % 54 -> HEAD[index]
     /// - Subsequent chars: (slot / 54) in base-64 -> TAIL[index]
+    #[cfg(test)]
     #[must_use]
     pub fn slot_to_name(&self, mut slot: usize) -> String {
         let head_chars: Vec<char> = self.head.chars().collect();
@@ -93,34 +94,6 @@ impl BunAlphabet {
         }
 
         Some(slot)
-    }
-
-    /// Checks if a name looks like a Bun-minified identifier
-    #[must_use]
-    pub fn is_minified_name(&self, name: &str) -> bool {
-        let len = name.len();
-
-        // Must be 1-4 characters (Bun typically uses short names)
-        if len == 0 || len > 4 {
-            return false;
-        }
-
-        // All characters must be in the alphabet
-        let chars: Vec<char> = name.chars().collect();
-
-        // First char must be in HEAD
-        if !self.head_to_pos.contains_key(&chars[0]) {
-            return false;
-        }
-
-        // Subsequent chars must be in TAIL
-        for &c in &chars[1..] {
-            if !self.tail_to_pos.contains_key(&c) {
-                return false;
-            }
-        }
-
-        true
     }
 }
 

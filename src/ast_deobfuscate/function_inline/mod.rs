@@ -10,7 +10,6 @@ mod types;
 
 pub use collector::FunctionCollector;
 pub use inliner::FunctionInliner;
-pub use types::{BinaryOp, InlinableFunction, ReturnExpr, UnaryOp};
 
 #[cfg(test)]
 mod tests;

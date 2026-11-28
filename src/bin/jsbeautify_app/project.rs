@@ -234,7 +234,6 @@ fn log_plan(stats: &PlanStats) {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
 fn write_report(
     out: &Path,
     root: &Path,

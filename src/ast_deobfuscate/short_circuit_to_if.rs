@@ -113,7 +113,6 @@ pub const fn negated_equality(operator: BinaryOperator) -> Option<BinaryOperator
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::ast_deobfuscate::statement_split::normalize;
     use oxc_span::SourceType;
 

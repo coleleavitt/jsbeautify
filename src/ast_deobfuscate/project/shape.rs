@@ -69,8 +69,9 @@ pub fn local_shapes(program: &Program<'_>) -> BTreeMap<u32, String> {
     shapes
 }
 
-/// `top_…`: the shape of a top-level statement that declares no function or
-/// class, named by its code alone. A minified name inside it erases as it does
+/// `top_…`: the shape of a top-level statement that declares no function or class.
+///
+/// It is named by its code alone. A minified name inside it erases as it does
 /// in `declaration_shapes`, so the same statement in two builds keeps its name.
 #[must_use]
 pub fn statement_shape(source: &str, statement: &Statement<'_>) -> String {

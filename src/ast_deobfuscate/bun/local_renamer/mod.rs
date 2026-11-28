@@ -21,13 +21,9 @@
 //! Bun names carry no original-name information, so this is *stabilisation*
 //! (distinct, greppable, diff-stable names), not semantic recovery.
 
-use oxc_traverse::TraverseCtx;
+use oxc_syntax::symbol::SymbolId;
 use rustc_hash::FxHashMap;
 
-use crate::ast_deobfuscate::state::DeobfuscateState;
-use oxc_syntax::symbol::SymbolId;
-
-pub type Ctx<'a> = TraverseCtx<'a, DeobfuscateState>;
 pub type LocalRenameMap = FxHashMap<SymbolId, String>;
 
 mod names;
@@ -36,7 +32,7 @@ mod types;
 
 pub use names::{is_likely_generated_alias, is_meaningful_short, is_usable_base};
 pub use planner::{plan_local_renames, plan_local_renames_with_stats};
-pub use types::{LocalRenamePlanStats, RenameMode};
+pub use types::RenameMode;
 
 #[cfg(test)]
 mod tests;

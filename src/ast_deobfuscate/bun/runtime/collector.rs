@@ -69,21 +69,10 @@ impl BunRuntimeCollector {
         }
     }
 
-    #[must_use]
-    pub const fn map(&self) -> &BunHelperMap {
-        &self.map
-    }
-
     /// The detected helper bindings, keyed by resolved symbol.
     #[must_use]
     pub const fn helper_symbols(&self) -> &FxHashMap<SymbolId, BunHelper> {
         &self.symbols
-    }
-
-    /// Get the mangled name of a helper if detected.
-    #[must_use]
-    pub fn lookup_mangled(&self, helper: BunHelper) -> Option<&str> {
-        self.map.iter().find_map(|(k, v)| (*v == helper).then_some(k.as_str()))
     }
 
     fn record(&mut self, binding: &BindingIdentifier<'_>, helper: BunHelper) {

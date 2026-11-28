@@ -59,11 +59,10 @@
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
-    Argument, AssignmentExpression, AssignmentPattern, AssignmentTarget, AssignmentTargetMaybeDefault,
-    AssignmentTargetPropertyIdentifier, AssignmentTargetWithDefault, BindingIdentifier, BindingPattern, CallExpression,
-    Class, Declaration, ExportDeclaration, ExportNamedDeclaration, Expression, FormalParameter, Function,
-    IdentifierReference, LogicalOperator, ModuleExportName, ObjectExpression, ObjectPropertyKind, Program, Statement,
-    VariableDeclarator,
+    Argument, AssignmentExpression, AssignmentPattern, AssignmentTarget, AssignmentTargetPropertyIdentifier,
+    AssignmentTargetWithDefault, BindingIdentifier, BindingPattern, CallExpression, Class, Declaration,
+    ExportDeclaration, ExportNamedDeclaration, Expression, FormalParameter, Function, IdentifierReference,
+    LogicalOperator, ModuleExportName, ObjectExpression, ObjectPropertyKind, Program, Statement, VariableDeclarator,
 };
 use oxc_semantic::Scoping;
 use oxc_span::SourceType;

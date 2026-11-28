@@ -220,7 +220,7 @@ fn extract_case_bodies<'a>(
             continue;
         };
         let label = label_id.name.as_str();
-        if !info.cases.contains_key(label) {
+        if !info.cases.contains(label) {
             continue;
         }
         let key = (dispatcher_name.to_string(), label.to_string());

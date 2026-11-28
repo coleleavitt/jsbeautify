@@ -26,7 +26,7 @@ mod value;
 mod walker;
 
 pub use detector::detect;
-pub use types::{DoWhileCase, DoWhileDispatcher, DoWhileDispatcherMap};
+pub use types::DoWhileDispatcher;
 pub use value::StateValue;
 
 #[cfg(test)]

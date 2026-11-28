@@ -1,7 +1,6 @@
 #[derive(Debug, Default, Clone, Copy)]
 pub struct LocalRenamePlanStats {
     pub symbols: usize,
-    pub references: usize,
     pub scopes: usize,
     pub scope_name_entries: usize,
     pub free_name_entries: usize,

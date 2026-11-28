@@ -1,4 +1,4 @@
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Maps dispatcher function name → info about its cases.
 pub type DispatcherMap = FxHashMap<String, DispatcherInfo>;
@@ -10,13 +10,7 @@ pub struct DispatcherInfo {
     pub alt_name: Option<String>,
     pub state_param: String,
     pub args_param: String,
-    pub cases: FxHashMap<String, CaseInfo>,
+    /// Labels of the identifier-tested case clauses.
+    pub cases: FxHashSet<String>,
     pub has_default: bool,
-}
-
-/// Metadata about a single case clause inside a dispatcher.
-#[derive(Debug)]
-pub struct CaseInfo {
-    pub state_name: String,
-    pub body_statement_count: usize,
 }

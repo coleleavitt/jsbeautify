@@ -28,7 +28,6 @@ mod types;
 
 pub use collector::LookupForwarderCollector;
 pub use inliner::LookupForwarderInliner;
-pub use types::LookupForwarderInfo;
 
 #[cfg(test)]
 mod tests;

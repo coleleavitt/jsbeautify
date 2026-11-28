@@ -83,11 +83,6 @@ impl ExportNameCollector {
         (self.name_map, self.specifier_names)
     }
 
-    #[must_use]
-    pub const fn map(&self) -> &ExportNameMap {
-        &self.name_map
-    }
-
     /// Records the names of an `__export(target, { name: () => local })` call.
     fn try_extract_from_call(&mut self, call: &CallExpression<'_>, ctx: &Ctx<'_>) {
         let Expression::Identifier(callee) = &call.callee else {

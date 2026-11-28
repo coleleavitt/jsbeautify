@@ -23,7 +23,7 @@ mod types;
 mod walker;
 
 pub use detector::DispatcherDetector;
-pub use types::{CaseInfo, DispatcherInfo, DispatcherMap};
+pub use types::DispatcherMap;
 
 #[cfg(test)]
 mod tests;

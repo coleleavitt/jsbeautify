@@ -89,7 +89,6 @@ pub(super) struct FormatArgs {
 /// Opt-in trade-offs of `--deobfuscate`. Each flag can also be set by its
 /// `.jsbeautifyrc` key (`keep_fn_names`, `short_export_names`,
 /// `window_alias_es5`).
-#[allow(clippy::struct_excessive_bools)]
 #[derive(clap::Args, Debug)]
 pub(super) struct DeobfuscationArgs {
     /// Never rename a binding a function or class takes its `.name` from, so

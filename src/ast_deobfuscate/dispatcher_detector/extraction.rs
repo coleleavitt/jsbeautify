@@ -1,7 +1,7 @@
 use oxc_ast::ast::{BindingPattern, Expression, Function, Statement};
-use rustc_hash::FxHashMap;
+use rustc_hash::FxHashSet;
 
-use super::types::{CaseInfo, DispatcherInfo};
+use super::types::DispatcherInfo;
 
 pub(super) fn try_extract_dispatcher(func: &Function<'_>, var_name: Option<String>) -> Option<DispatcherInfo> {
     let fn_label = var_name
@@ -97,25 +97,13 @@ pub(super) fn try_extract_dispatcher(func: &Function<'_>, var_name: Option<Strin
         return None;
     }
 
-    let mut cases = FxHashMap::default();
+    let mut cases = FxHashSet::default();
     let mut has_default = false;
 
     for case in &switch.cases {
         match &case.test {
             Some(Expression::Identifier(id)) => {
-                let label = id.name.as_str().to_string();
-                let body_count = case
-                    .consequent
-                    .iter()
-                    .filter(|s| !matches!(s, Statement::BreakStatement(_)))
-                    .count();
-                cases.insert(
-                    label.clone(),
-                    CaseInfo {
-                        state_name: label,
-                        body_statement_count: body_count,
-                    },
-                );
+                cases.insert(id.name.as_str().to_string());
             }
             None => {
                 has_default = true;
