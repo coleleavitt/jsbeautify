@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/coleleavitt/jsbeautify/actions/workflows/ci.yml"><img src="https://github.com/coleleavitt/jsbeautify/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://crates.io/crates/jsbeautify"><img src="https://img.shields.io/crates/v/jsbeautify.svg" alt="crates.io"></a>
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT%2BNO--CLAUDE-blue.svg" alt="License: MIT + NO CLAUDE (MITNC-1.0)"></a>
   <img src="https://img.shields.io/badge/built%20on-Oxc-orange" alt="Built on Oxc">
 </p>
 
@@ -219,4 +219,4 @@ cargo test --all-targets           # unit tests + tests/integration (one aggrega
 
 ## License
 
-[MIT](LICENSE.md)
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE.md) — standard MIT for everyone except Anthropic and its systems: no crawling, training, TDM, evals or distillation by Claude, Claude Code, Anthropic or their affiliates.
